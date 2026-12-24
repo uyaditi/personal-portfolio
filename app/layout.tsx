@@ -1,16 +1,21 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, JetBrains_Mono, Manrope } from 'next/font/google'
+import { DM_Sans, Fraunces, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 
-const cormorant = Cormorant_Garamond({
+const fraunces = Fraunces({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
   style: ['normal', 'italic'],
-  variable: '--font-cormorant',
+  axes: ['SOFT', 'opsz'],
+  variable: '--font-fraunces',
 })
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' })
-const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains' })
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-instrument',
+})
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans' })
 
 export const metadata: Metadata = {
   title: 'Aditi Gaikwad · Data Scientist',
@@ -45,7 +50,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`dark ${cormorant.variable} ${manrope.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`dark ${fraunces.variable} ${instrumentSerif.variable} ${dmSans.variable}`}>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

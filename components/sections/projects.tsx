@@ -8,7 +8,7 @@ export function Projects() {
       <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((p) => (
           <li key={p.name} className="flex flex-col rounded-xl border border-border bg-card/60 p-7">
-            <h3 className="font-serif text-3xl text-foreground">{p.name}</h3>
+            <h3 className="text-2xl font-semibold text-foreground">{p.name}</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-foreground/75">{p.description}</p>
 
             {p.skills.length > 0 && (
@@ -20,7 +20,7 @@ export function Projects() {
 
             <ul className="mt-4 flex flex-wrap gap-2 empty:hidden">
               {p.tags.map((t) => (
-                <li key={t} className="rounded-full bg-secondary px-3 py-1 font-mono text-xs text-foreground/85">
+                <li key={t} className="rounded-full bg-secondary px-3 py-1 text-xs text-foreground/85">
                   {t}
                 </li>
               ))}

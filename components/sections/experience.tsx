@@ -19,16 +19,16 @@ export function Experience() {
               )}
             />
 
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               {[exp.period, exp.location].filter(Boolean).join(' · ')}
               {exp.current && <span className="ml-3 text-primary">● now</span>}
             </p>
-            <h3 className="mt-1.5 mb-4 font-serif text-2xl text-foreground md:text-3xl">
-              {exp.role} <span className="text-muted-foreground italic">at</span> {exp.company}
+            <h3 className="mt-1.5 mb-4 text-2xl font-semibold text-foreground">
+              {exp.role} <span className="font-normal text-muted-foreground">at</span> {exp.company}
             </h3>
 
             {exp.highlights.length === 0 ? (
-              <p className="border border-dashed border-border px-5 py-4 font-serif text-lg text-muted-foreground italic">
+              <p className="border border-dashed border-border px-5 py-4 text-muted-foreground">
                 Details coming soon.
               </p>
             ) : (
@@ -38,7 +38,7 @@ export function Experience() {
                     <div className="mb-2 flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
                       <h4 className="font-medium text-foreground">{h.title}</h4>
                       {h.stat && (
-                        <span className="font-mono text-[11px] uppercase tracking-[0.15em] whitespace-nowrap text-primary">
+                        <span className="text-[11px] uppercase tracking-[0.15em] whitespace-nowrap text-primary">
                           {h.stat}
                         </span>
                       )}
@@ -48,7 +48,7 @@ export function Experience() {
                       {h.tags.map((t) => (
                         <li
                           key={t}
-                          className="border border-border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground"
+                          className="border border-border px-2 py-0.5 text-[10px] uppercase tracking-[0.12em] text-muted-foreground"
                         >
                           {t}
                         </li>

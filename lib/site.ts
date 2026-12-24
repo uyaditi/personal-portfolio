@@ -8,8 +8,9 @@ export const site = {
   // Add your LeetCode profile URL to show it in the bottom bar.
   leetcode: '',
   resume: 'https://drive.google.com/file/d/1po94exD_s3aKFQ5HpvpUuHWLjoR-lGrF/view?usp=sharing',
-  // Drop a photo in /public (e.g. /me.jpg) and set its path here.
-  photo: '',
+  // Photos for the Home slideshow: put the files in public/photos/ and list them here,
+  // e.g. ['/photos/1.jpg', '/photos/2.jpg', '/photos/3.jpg'].
+  photos: [] as string[],
 }
 
 export const sections = [
@@ -20,7 +21,3 @@ export const sections = [
 ] as const
 
 export type SectionId = (typeof sections)[number]['id']
-
-export function isSectionId(value: string): value is SectionId {
-  return sections.some((s) => s.id === value)
-}

@@ -1,89 +1,56 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
-import { isSectionId, sections, type SectionId } from '@/lib/site'
+import { useEffect, useState } from 'react'
+import { sections, type SectionId } from '@/lib/site'
+import { AsciiSolarSystem } from '@/components/ascii-solar-system'
 import { SectionNav } from '@/components/nav-bars'
 import { Home } from '@/components/sections/home'
-import { ComingSoon } from '@/components/sections/coming-soon'
+import { Contact } from '@/components/sections/contact'
 import { Experience } from '@/components/sections/experience'
 import { Projects } from '@/components/sections/projects'
 
-/** One screen at a time: the navbars switch sections instead of scrolling. */
+/** One long page; the sticky nav highlights whichever section is in view. */
 export function Portfolio() {
   const [active, setActive] = useState<SectionId>('home')
 
   useEffect(() => {
-    const syncFromHash = () => {
-      const hash = window.location.hash.slice(1)
-      setActive(isSectionId(hash) ? hash : 'home')
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id as SectionId)
+        }
+      },
+      // A section counts as active once it crosses the upper-middle of the screen.
+      { rootMargin: '-35% 0px -60% 0px' },
+    )
+    for (const s of sections) {
+      const el = document.getElementById(s.id)
+      if (el) observer.observe(el)
     }
-    syncFromHash()
-    window.addEventListener('popstate', syncFromHash)
-    window.addEventListener('hashchange', syncFromHash)
-    return () => {
-      window.removeEventListener('popstate', syncFromHash)
-      window.removeEventListener('hashchange', syncFromHash)
-    }
+    return () => observer.disconnect()
   }, [])
-
-  const go = useCallback((id: SectionId) => {
-    setActive(id)
-    if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`)
-  }, [])
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return
-      if (e.target instanceof HTMLElement && e.target.closest('input, textarea, [contenteditable="true"]')) return
-      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
-      if (!step) return
-      const index = sections.findIndex((s) => s.id === active)
-      go(sections[(index + step + sections.length) % sections.length].id)
-    }
-    // Horizontal swipe on touch screens.
-    let startX = 0
-    let startY = 0
-    const onTouchStart = (e: TouchEvent) => {
-      startX = e.touches[0].clientX
-      startY = e.touches[0].clientY
-    }
-    const onTouchEnd = (e: TouchEvent) => {
-      const dx = e.changedTouches[0].clientX - startX
-      const dy = e.changedTouches[0].clientY - startY
-      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return
-      const index = sections.findIndex((s) => s.id === active)
-      const step = dx < 0 ? 1 : -1
-      go(sections[(index + step + sections.length) % sections.length].id)
-    }
-
-    window.addEventListener('keydown', onKey)
-    window.addEventListener('touchstart', onTouchStart, { passive: true })
-    window.addEventListener('touchend', onTouchEnd)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      window.removeEventListener('touchstart', onTouchStart)
-      window.removeEventListener('touchend', onTouchEnd)
-    }
-  }, [active, go])
-
-  const index = sections.findIndex((s) => s.id === active)
 
   return (
-    <div className="relative flex h-dvh flex-col overflow-hidden">
-      <SectionNav active={active} go={go} position="top" />
+    <div className="relative min-h-dvh">
+      <SectionNav active={active} />
 
-      <main className="no-scrollbar relative z-10 min-h-0 flex-1 overflow-y-auto">
-        <div key={active} className="flex min-h-full animate-in duration-700 fade-in slide-in-from-bottom-4">
-          {active === 'home' && <Home />}
-          {active === 'experience' && <Experience />}
-          {active === 'projects' && <Projects />}
-          {active === 'contact' && (
-            <ComingSoon index={index + 1} title={sections[index].label} />
-          )}
+      <main>
+        <div id="home" className="relative flex min-h-[calc(100dvh-3.5rem)] scroll-mt-14 overflow-hidden">
+          <AsciiSolarSystem className="pointer-events-none absolute inset-0 opacity-60" />
+          <div className="relative z-10 flex w-full">
+            <Home />
+          </div>
+        </div>
+        <div id="experience" className="scroll-mt-14 py-12">
+          <Experience />
+        </div>
+        <div id="projects" className="scroll-mt-14 py-12">
+          <Projects />
+        </div>
+        <div id="contact" className="scroll-mt-14 py-12">
+          <Contact />
         </div>
       </main>
-
-      <SectionNav active={active} go={go} position="bottom" />
     </div>
   )
 }
