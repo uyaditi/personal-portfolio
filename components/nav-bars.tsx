@@ -10,7 +10,7 @@ export function SectionNav({ active }: { active: SectionId }) {
       aria-label="Sections"
       className="sticky top-0 z-20 flex h-14 items-center justify-center border-b border-border bg-background/70 px-4 backdrop-blur-md"
     >
-      <ul className="flex items-center gap-1 sm:gap-3">
+      <ul className="flex max-w-full items-center gap-1 overflow-x-auto [scrollbar-width:none] sm:gap-3">
         {sections.map((s) => {
           const isActive = s.id === active
           return (

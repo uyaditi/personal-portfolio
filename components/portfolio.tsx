@@ -8,9 +8,11 @@ import { Home } from '@/components/sections/home'
 import { Contact } from '@/components/sections/contact'
 import { Experience } from '@/components/sections/experience'
 import { Projects } from '@/components/sections/projects'
+import { Stack } from '@/components/sections/stack'
+import { Achievements } from '@/components/sections/achievements'
 
 /** One long page; the sticky nav highlights whichever section is in view. */
-export function Portfolio() {
+export function Portfolio({ photos, achievementImages }: { photos: string[]; achievementImages: string[] }) {
   const [active, setActive] = useState<SectionId>('home')
 
   useEffect(() => {
@@ -38,14 +40,20 @@ export function Portfolio() {
         <div id="home" className="relative flex min-h-[calc(100dvh-3.5rem)] scroll-mt-14 overflow-hidden">
           <AsciiSolarSystem className="pointer-events-none absolute inset-0 opacity-60" />
           <div className="relative z-10 flex w-full">
-            <Home />
+            <Home photos={photos} />
           </div>
         </div>
         <div id="experience" className="scroll-mt-14 py-12">
           <Experience />
         </div>
+        <div id="stack" className="scroll-mt-14 py-12">
+          <Stack />
+        </div>
         <div id="projects" className="scroll-mt-14 py-12">
           <Projects />
+        </div>
+        <div id="achievements" className="scroll-mt-14 py-12">
+          <Achievements images={achievementImages} />
         </div>
         <div id="contact" className="scroll-mt-14 py-12">
           <Contact />

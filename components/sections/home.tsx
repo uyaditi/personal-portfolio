@@ -20,10 +20,10 @@ const facts: ReactNode[] = [
   <>Actively looking to collaborate on open-source projects.</>,
 ]
 
-function Portrait() {
+function Portrait({ photos }: { photos: string[] }) {
   return (
     <figure className="mx-auto w-56 shrink-0 sm:w-64 lg:w-72">
-      <PhotoCarousel photos={site.photos} alt={site.name} />
+      <PhotoCarousel photos={photos} alt={site.name} />
       <figcaption className="mt-4 text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
         {site.location}
       </figcaption>
@@ -31,7 +31,7 @@ function Portrait() {
   )
 }
 
-export function Home() {
+export function Home({ photos }: { photos: string[] }) {
   const links: { label: string; href: string; icon?: ReactNode }[] = [
     { label: 'LinkedIn', href: site.linkedin, icon: <LinkedinIcon className="size-4" /> },
     { label: 'GitHub', href: site.github, icon: <GithubIcon className="size-4" /> },
@@ -53,7 +53,7 @@ export function Home() {
       </header>
 
       <div className="grid items-center gap-12 md:grid-cols-[auto_1fr] md:gap-16">
-        <Portrait />
+        <Portrait photos={photos} />
 
         <div>
           <ul className="space-y-3.5">
