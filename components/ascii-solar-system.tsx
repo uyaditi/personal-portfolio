@@ -1,9 +1,8 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { drawAscii } from '@/lib/ascii'
 
-// Brightness ramp, darkest → brightest.
-const RAMP = ' .:-=+*#%@'
 const CELL_W = 8
 const CELL_H = 13
 const FPS = 20
@@ -195,27 +194,7 @@ export function AsciiSolarSystem({ className }: { className?: string }) {
       const data = offCtx.getImageData(0, 0, cols, rows).data
 
       ctx.clearRect(0, 0, w, h)
-      ctx.font = `${CELL_H - 1}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
-      ctx.textBaseline = 'top'
-
-      // Group cells by brightness bucket so fillStyle changes only a few times per frame.
-      const positions: number[][] = Array.from({ length: RAMP.length }, () => [])
-      for (let row = 0; row < rows; row++) {
-        for (let col = 0; col < cols; col++) {
-          const lum = data[(row * cols + col) * 4] / 255
-          const idx = Math.min(RAMP.length - 1, Math.floor(lum * RAMP.length))
-          if (idx === 0) continue
-          positions[idx].push(col, row)
-        }
-      }
-      for (let idx = 1; idx < RAMP.length; idx++) {
-        const pos = positions[idx]
-        if (!pos.length) continue
-        ctx.fillStyle = `rgba(205,205,210,${0.25 + (0.75 * idx) / (RAMP.length - 1)})`
-        for (let i = 0; i < pos.length; i += 2) {
-          ctx.fillText(RAMP[idx], pos[i] * CELL_W, pos[i + 1] * CELL_H)
-        }
-      }
+      drawAscii(ctx, data, cols, rows, CELL_W, CELL_H)
     }
 
     const loop = (now: number) => {

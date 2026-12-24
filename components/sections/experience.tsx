@@ -28,32 +28,17 @@ export function Experience() {
             </h3>
 
             {exp.highlights.length === 0 ? (
-              <p className="border border-dashed border-border px-5 py-4 text-muted-foreground">
-                Details coming soon.
-              </p>
+              <p className="text-muted-foreground">Details coming soon.</p>
             ) : (
-              <ul className="grid gap-3 md:grid-cols-2">
+              <ul className="space-y-3">
                 {exp.highlights.map((h) => (
-                  <li key={h.title} className="border border-border bg-card/40 px-5 py-4 backdrop-blur-sm">
-                    <div className="mb-2 flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-                      <h4 className="font-medium text-foreground">{h.title}</h4>
-                      {h.stat && (
-                        <span className="text-[11px] uppercase tracking-[0.15em] whitespace-nowrap text-primary">
-                          {h.stat}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-[13px] leading-relaxed text-foreground/75">{h.description}</p>
-                    <ul className="mt-3 flex flex-wrap gap-1.5">
-                      {h.tags.map((t) => (
-                        <li
-                          key={t}
-                          className="border border-border px-2 py-0.5 text-[10px] uppercase tracking-[0.12em] text-muted-foreground"
-                        >
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
+                  <li key={h.title} className="flex gap-3 text-[15px] leading-relaxed text-foreground/80">
+                    <span aria-hidden="true" className="text-muted-foreground">
+                      –
+                    </span>
+                    <span>
+                      <span className="font-medium text-foreground">{h.title}.</span> {h.description}
+                    </span>
                   </li>
                 ))}
               </ul>
