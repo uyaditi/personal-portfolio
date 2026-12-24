@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-lavender: var(--lavender);
+  --color-sky: var(--sky);
+  --color-rose: var(--rose);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Night sky palette: deep navy, starlight text, gold line-art accents.
+   A light theme will redefine these tokens later. */
+:root {
+  color-scheme: dark;
+  --background: #060918;
+  --foreground: #ece6d8;
+  --card: #0d1230;
+  --card-foreground: #ece6d8;
+  --popover: #0d1230;
+  --popover-foreground: #ece6d8;
+  --primary: #d9b56b;
+  --primary-foreground: #060918;
+  --secondary: #1a2050;
+  --secondary-foreground: #ece6d8;
+  --muted: #151a3d;
+  --muted-foreground: #9196b8;
+  --accent: #c4b5fd;
+  --accent-foreground: #060918;
+  --destructive: #f87171;
+  --border: rgb(217 181 107 / 0.16);
+  --input: #0d1230;
+  --ring: #d9b56b;
+  --radius: 0.625rem;
+  --lavender: #c4b5fd;
+  --sky: #7dd3fc;
+  --rose: #f9a8d4;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image:
+      radial-gradient(ellipse 60% 50% at 15% 10%, rgb(88 62 160 / 0.22), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 90% 85%, rgb(30 80 150 / 0.2), transparent 70%),
+      radial-gradient(ellipse 40% 35% at 70% 20%, rgb(160 70 130 / 0.1), transparent 70%);
+  }
+  ::selection {
+    background: rgb(217 181 107 / 0.3);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
