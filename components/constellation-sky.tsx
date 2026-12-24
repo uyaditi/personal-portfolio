@@ -2,10 +2,10 @@
 
 import { useEffect, useRef } from 'react'
 
-// Pulse colours (r,g,b): gold, lavender, sky, rose.
-const HUES = ['244,213,141', '196,181,253', '125,211,252', '249,168,212']
+// Pulse colours (r,g,b): silver, lavender, sky, rose.
+const HUES = ['225,225,232', '196,181,253', '125,211,252', '249,168,212']
 const STARLIGHT = '255,244,222'
-const LINE = '217,181,107'
+const LINE = '170,170,175'
 
 type Star = {
   x: number
@@ -150,13 +150,13 @@ function buildSky(w: number, h: number) {
  * Stars fire on their own, when the cursor comes near, and when enough
  * incoming pulses arrive, sending light along the constellation lines.
  */
-export function ConstellationSky({ dim = false }: { dim?: boolean }) {
+export function ConstellationSky({ intensity = 1 }: { intensity?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const targetIntensity = useRef(dim ? 0.45 : 1)
+  const targetIntensity = useRef(intensity)
 
   useEffect(() => {
-    targetIntensity.current = dim ? 0.45 : 1
-  }, [dim])
+    targetIntensity.current = intensity
+  }, [intensity])
 
   useEffect(() => {
     const canvas = canvasRef.current

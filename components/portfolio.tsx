@@ -3,9 +3,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { isSectionId, sections, type SectionId } from '@/lib/site'
 import { ConstellationSky } from '@/components/constellation-sky'
-import { BottomBar, TopNav } from '@/components/nav-bars'
+import { SectionNav } from '@/components/nav-bars'
 import { Home } from '@/components/sections/home'
-import { About } from '@/components/sections/about'
 import { ComingSoon } from '@/components/sections/coming-soon'
 
 /** One screen at a time: the navbars switch sections instead of scrolling. */
@@ -70,20 +69,19 @@ export function Portfolio() {
 
   return (
     <div className="relative flex h-dvh flex-col overflow-hidden">
-      <ConstellationSky dim={active !== 'home'} />
-      <TopNav active={active} go={go} />
+      <ConstellationSky intensity={active === 'home' ? 0.75 : 0.5} />
+      <SectionNav active={active} go={go} position="top" />
 
       <main className="no-scrollbar relative z-10 min-h-0 flex-1 overflow-y-auto">
         <div key={active} className="flex min-h-full animate-in duration-700 fade-in slide-in-from-bottom-4">
-          {active === 'home' && <Home go={go} />}
-          {active === 'about' && <About />}
-          {active !== 'home' && active !== 'about' && (
+          {active === 'home' && <Home />}
+          {active !== 'home' && (
             <ComingSoon index={index + 1} title={sections[index].label} />
           )}
         </div>
       </main>
 
-      <BottomBar active={active} go={go} />
+      <SectionNav active={active} go={go} position="bottom" />
     </div>
   )
 }
