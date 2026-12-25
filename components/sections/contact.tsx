@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Mail, MapPin, Send } from 'lucide-react'
+import { AsciiGalaxy } from '@/components/ascii-galaxy'
 import { GithubIcon, LinkedinIcon } from '@/components/brand-icons'
 import { site } from '@/lib/site'
 
@@ -39,37 +40,33 @@ export function Contact() {
   }
 
   return (
-    <section className="m-auto w-full max-w-6xl px-6 py-8 md:px-10">
-      <h2 className="mb-10 font-serif text-4xl font-medium text-foreground md:text-5xl">Get in touch</h2>
+    <section className="relative m-auto w-full max-w-6xl px-6 py-8 md:px-10">
+      <h2 data-ascii-clear className="mb-10 w-fit font-serif text-4xl font-medium text-foreground md:text-5xl">Get in touch</h2>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-xl border border-border bg-card/60 p-7 md:p-9">
-          <h3 className="text-2xl font-semibold text-foreground">Contact information</h3>
-          <p className="mt-2 text-muted-foreground">Feel free to reach out through any of these channels.</p>
+      {/* Contact details in one row under the heading. */}
+      <ul data-ascii-clear className="mb-10 flex flex-wrap gap-x-8 gap-y-4">
+        {channels.map((c) => (
+          <li key={c.label} className="flex items-center gap-3 text-foreground/90">
+            <span className="text-muted-foreground" aria-hidden="true">
+              {c.icon}
+            </span>
+            {c.href ? (
+              <a
+                href={c.href}
+                target={c.href.startsWith('mailto:') ? undefined : '_blank'}
+                rel="noreferrer"
+                className="break-all transition-colors hover:text-primary"
+              >
+                {c.label}
+              </a>
+            ) : (
+              <span>{c.label}</span>
+            )}
+          </li>
+        ))}
+      </ul>
 
-          <ul className="mt-8 space-y-5">
-            {channels.map((c) => (
-              <li key={c.label} className="flex items-center gap-4 text-foreground/90">
-                <span className="text-muted-foreground" aria-hidden="true">
-                  {c.icon}
-                </span>
-                {c.href ? (
-                  <a
-                    href={c.href}
-                    target={c.href.startsWith('mailto:') ? undefined : '_blank'}
-                    rel="noreferrer"
-                    className="break-all transition-colors hover:text-primary"
-                  >
-                    {c.label}
-                  </a>
-                ) : (
-                  <span>{c.label}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-
+      <div data-ascii-clear className="grid items-stretch gap-6 md:grid-cols-2">
         <div className="rounded-xl border border-border bg-card/60 p-7 md:p-9">
           <h3 className="text-2xl font-semibold text-foreground">Send a message</h3>
           <p className="mt-2 text-muted-foreground">I’ll get back to you as soon as possible.</p>
@@ -102,6 +99,10 @@ export function Contact() {
               Send message
             </button>
           </form>
+        </div>
+
+        <div className="relative min-h-80 overflow-hidden">
+          <AsciiGalaxy className="absolute inset-0 opacity-80" />
         </div>
       </div>
     </section>

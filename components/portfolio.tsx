@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from 'react'
 import { sections, type SectionId } from '@/lib/site'
+import { AsciiEarth } from '@/components/ascii-earth'
 import { AsciiOrbits } from '@/components/ascii-orbits'
 import { AsciiSolarSystem } from '@/components/ascii-solar-system'
+import { AsciiStars } from '@/components/ascii-stars'
 import { MoonSurface } from '@/components/moon-surface'
 import { SectionNav } from '@/components/nav-bars'
 import { Home } from '@/components/sections/home'
@@ -54,13 +56,15 @@ export function Portfolio({ photos, achievementImages }: { photos: string[]; ach
           <AsciiOrbits className="pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]" />
           <Stack />
         </div>
-        <div id="projects" className="scroll-mt-14 py-12">
+        <div id="projects" className="relative scroll-mt-14 overflow-hidden py-12">
+          <AsciiEarth className="pointer-events-none absolute inset-0 opacity-75 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]" />
           <Projects />
         </div>
         <div id="achievements" className="scroll-mt-14 py-12">
           <Achievements images={achievementImages} />
         </div>
-        <div id="contact" className="scroll-mt-14 py-12">
+        <div id="contact" className="relative scroll-mt-14 py-12">
+          <AsciiStars className="pointer-events-none absolute inset-0" />
           <Contact />
         </div>
       </main>
