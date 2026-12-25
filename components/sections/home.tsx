@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Mail } from 'lucide-react'
+import { FileText, Mail, MapPin } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/brand-icons'
 import { PhotoCarousel } from '@/components/photo-carousel'
 import { site } from '@/lib/site'
@@ -22,16 +22,13 @@ const facts: ReactNode[] = [
 
 function Portrait({ photos }: { photos: string[] }) {
   return (
-    <figure className="mx-auto w-56 shrink-0 sm:w-64 lg:w-72">
+    <div className="mx-auto w-56 shrink-0 sm:w-64 lg:w-72">
       <PhotoCarousel photos={photos} alt={site.name} />
-      <figcaption className="mt-4 text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-        {site.location}
-      </figcaption>
-    </figure>
+    </div>
   )
 }
 
-export function Home({ photos }: { photos: string[] }) {
+export function Home({ photos, resume }: { photos: string[]; resume: string | null }) {
   const links: { label: string; href: string; icon?: ReactNode }[] = [
     { label: 'LinkedIn', href: site.linkedin, icon: <LinkedinIcon className="size-4" /> },
     { label: 'GitHub', href: site.github, icon: <GithubIcon className="size-4" /> },
@@ -67,14 +64,14 @@ export function Home({ photos }: { photos: string[] }) {
             ))}
           </ul>
 
-          <ul className="mt-8 flex flex-wrap gap-3 pl-8">
+          <ul className="mt-8 flex flex-wrap items-center gap-3 pl-8">
             {links.map((l) => (
               <li key={l.label}>
                 <a
                   href={l.href}
                   target={l.href.startsWith('mailto:') ? undefined : '_blank'}
                   rel="noreferrer"
-                  className="flex items-center gap-2 rounded-md border border-foreground/25 bg-card/80 px-4 py-2 text-sm font-medium text-foreground backdrop-blur-sm transition-colors hover:border-foreground/60 hover:bg-secondary"
+                  className="relative flex items-center gap-2 rounded-md border border-foreground/25 bg-card/80 px-4 py-2 text-sm font-medium text-foreground backdrop-blur-sm transition-all duration-300 ease-out hover:z-10 hover:scale-[1.125] hover:border-white hover:bg-secondary hover:text-white"
                 >
                   {l.icon && <span aria-hidden="true">{l.icon}</span>}
                   {l.label}
@@ -84,7 +81,24 @@ export function Home({ photos }: { photos: string[] }) {
                 </a>
               </li>
             ))}
+            <li className="flex items-center gap-2 px-2 text-sm text-muted-foreground">
+              <MapPin className="size-4" aria-hidden="true" />
+              {site.location}
+            </li>
           </ul>
+
+          {resume && (
+            <a
+              href={resume}
+              target="_blank"
+              rel="noreferrer"
+              className="relative mt-4 ml-8 inline-flex items-center gap-2 rounded-md bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-all duration-300 ease-out hover:z-10 hover:scale-[1.125] hover:bg-white"
+            >
+              <FileText className="size-4" aria-hidden="true" />
+              View resume
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       </div>
     </section>

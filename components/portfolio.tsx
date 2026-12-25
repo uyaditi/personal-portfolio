@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { sections, type SectionId } from '@/lib/site'
+import { AsciiAstronauts } from '@/components/ascii-astronauts'
 import { AsciiEarth } from '@/components/ascii-earth'
 import { AsciiOrbits } from '@/components/ascii-orbits'
 import { AsciiSolarSystem } from '@/components/ascii-solar-system'
@@ -16,7 +17,15 @@ import { Stack } from '@/components/sections/stack'
 import { Achievements } from '@/components/sections/achievements'
 
 /** One long page; the sticky nav highlights whichever section is in view. */
-export function Portfolio({ photos, achievementImages }: { photos: string[]; achievementImages: string[] }) {
+export function Portfolio({
+  photos,
+  achievementImages,
+  resume,
+}: {
+  photos: string[]
+  achievementImages: string[]
+  resume: string | null
+}) {
   const [active, setActive] = useState<SectionId>('home')
 
   useEffect(() => {
@@ -44,7 +53,7 @@ export function Portfolio({ photos, achievementImages }: { photos: string[]; ach
         <div id="home" className="relative flex min-h-[calc(100dvh-3.5rem)] scroll-mt-14 overflow-hidden">
           <AsciiSolarSystem className="pointer-events-none absolute inset-0 opacity-60" />
           <div className="relative z-10 flex w-full">
-            <Home photos={photos} />
+            <Home photos={photos} resume={resume} />
           </div>
         </div>
         <div id="experience" className="relative scroll-mt-14 py-12">
@@ -60,8 +69,10 @@ export function Portfolio({ photos, achievementImages }: { photos: string[]; ach
           <AsciiEarth className="pointer-events-none absolute inset-0 opacity-75 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]" />
           <Projects />
         </div>
-        <div id="achievements" className="scroll-mt-14 py-12">
+        <div id="achievements" className="relative scroll-mt-14 overflow-hidden py-12">
+          <AsciiStars className="pointer-events-none absolute inset-0" />
           <Achievements images={achievementImages} />
+          <AsciiAstronauts />
         </div>
         <div id="contact" className="relative scroll-mt-14 py-12">
           <AsciiStars className="pointer-events-none absolute inset-0" />

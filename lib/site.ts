@@ -7,7 +7,8 @@ export const site = {
   github: 'https://github.com/uyaditi',
   // Add your LeetCode profile URL to show it in the bottom bar.
   leetcode: '',
-  resume: 'https://drive.google.com/file/d/1po94exD_s3aKFQ5HpvpUuHWLjoR-lGrF/view?usp=sharing',
+  // Put this file in public/ and a "View resume" button appears on Home.
+  resumeFile: 'Resume_Aditi.pdf',
 }
 
 export const sections = [

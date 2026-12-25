@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 
 const IMAGE = /\.(avif|gif|jpe?g|png|svg|webp)$/i
@@ -16,4 +16,9 @@ export function listImages(folder: string): string[] {
   } catch {
     return []
   }
+}
+
+/** The URL of a file in public/, or null if it isn't there yet. */
+export function publicFile(name: string): string | null {
+  return existsSync(path.join(process.cwd(), 'public', name)) ? `/${encodeURIComponent(name)}` : null
 }

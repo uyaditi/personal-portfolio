@@ -8,9 +8,9 @@ export function SectionNav({ active }: { active: SectionId }) {
   return (
     <nav
       aria-label="Sections"
-      className="sticky top-0 z-20 flex h-14 items-center justify-center border-b border-border bg-background/70 px-4 backdrop-blur-md"
+      className="sticky top-0 z-20 flex h-14 items-center justify-center border-b border-white/10 bg-neutral-800/90 px-4 backdrop-blur-md"
     >
-      <ul className="flex max-w-full items-center gap-1 overflow-x-auto [scrollbar-width:none] sm:gap-3">
+      <ul className="flex max-w-full items-center gap-1 overflow-x-auto px-6 [scrollbar-width:none] sm:gap-3">
         {sections.map((s) => {
           const isActive = s.id === active
           return (
@@ -19,8 +19,8 @@ export function SectionNav({ active }: { active: SectionId }) {
                 href={`#${s.id}`}
                 aria-current={isActive ? 'location' : undefined}
                 className={cn(
-                  'relative block px-2 py-2 text-[11px] uppercase tracking-[0.14em] transition-colors sm:px-3 sm:tracking-[0.22em]',
-                  isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+                  'relative block origin-center px-2 py-2 text-[11px] uppercase tracking-[0.14em] transition-[color,transform] duration-300 ease-out hover:z-10 hover:scale-[1.125] hover:text-white sm:px-3 sm:tracking-[0.22em]',
+                  isActive ? 'text-primary' : 'text-muted-foreground',
                 )}
               >
                 {s.label}

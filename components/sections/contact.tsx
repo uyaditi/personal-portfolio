@@ -46,8 +46,8 @@ export function Contact() {
       {/* Contact details in one row under the heading. */}
       <ul data-ascii-clear className="mb-10 flex flex-wrap gap-x-8 gap-y-4">
         {channels.map((c) => (
-          <li key={c.label} className="flex items-center gap-3 text-foreground/90">
-            <span className="text-muted-foreground" aria-hidden="true">
+          <li key={c.label} className="group relative flex origin-left items-center gap-3 text-foreground/90 transition-[color,transform] duration-300 ease-out hover:z-10 hover:scale-[1.125] hover:text-white">
+            <span className="text-muted-foreground transition-colors group-hover:text-white" aria-hidden="true">
               {c.icon}
             </span>
             {c.href ? (
@@ -55,7 +55,7 @@ export function Contact() {
                 href={c.href}
                 target={c.href.startsWith('mailto:') ? undefined : '_blank'}
                 rel="noreferrer"
-                className="break-all transition-colors hover:text-primary"
+                className="break-all"
               >
                 {c.label}
               </a>
